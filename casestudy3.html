@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ScholarTrack — Student Scholarship Assistant | Case Study</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <style>
+      :root {
+        --bg: #f8f7f4;
+        --surface: #ffffff;
+        --ink: #0f172a;
+        --muted: #525d73;
+        --line: #e5e7eb;
+        --blue: #0a5cff;
+        --soft: #eef4ff;
+        --ok-bg: #ecfdf5;
+        --ok-ink: #065f46;
+        --warn-bg: #fffbeb;
+        --warn-ink: #92400e;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .skip-link {
+        position: absolute;
+        left: -9999px;
+      }
+
+      .skip-link:focus {
+        left: 16px;
+        top: 16px;
+        z-index: 100;
+        background: var(--ink);
+        color: #fff;
+        padding: 8px 12px;
+        border-radius: 8px;
+      }
+
+      .cs-top {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        background: rgba(248, 247, 244, 0.92);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .cs-wrap {
+        max-width: 860px;
+        margin: 0 auto;
+        padding: 36px 16px 72px;
+      }
+
+      .kicker {
+        font-size: 11.5px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--blue);
+      }
+
+      .cs-title {
+        font-size: clamp(30px, 4vw, 42px);
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        line-height: 1.12;
+        margin: 8px 0 12px;
+      }
+
+      .cs-lead {
+        font-size: 17px;
+        line-height: 1.6;
+        color: var(--muted);
+        margin: 0 0 16px;
+      }
+
+      .pill-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 20px;
+      }
+
+      .pill {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        color: #334155;
+        border-radius: 999px;
+        padding: 5px 12px;
+        font-size: 12.5px;
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .pill:hover {
+        border-color: var(--blue);
+        color: var(--blue);
+      }
+
+      .cs-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 22px 24px;
+        margin-top: 16px;
+      }
+
+      .cs-card h2 {
+        font-size: 19px;
+        font-weight: 800;
+        margin: 0 0 12px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .sec-num {
+        font-size: 12px;
+        font-weight: 800;
+        color: var(--blue);
+        background: var(--soft);
+        border-radius: 8px;
+        padding: 4px 8px;
+      }
+
+      .grid-auto {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 12px;
+      }
+
+      .grid-4 {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .mini-box {
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 12px 14px;
+        font-size: 14px;
+      }
+
+      .mini-box small {
+        display: block;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .mini-box strong {
+        font-size: 15px;
+        color: var(--ink);
+      }
+
+      .special a {
+        color: #fff !important;
+        text-decoration: none;
+        font-size: 16px;
+      }
+
+      .special p {
+        color: #fff !important;
+        text-decoration: none;
+        font-size: 16px;
+      }
+
+      .callout {
+        border-radius: 12px;
+        padding: 12px 14px;
+        margin-top: 12px;
+        font-size: 14px;
+        line-height: 1.55;
+      }
+
+      .callout.blue {
+        background: var(--soft);
+        border: 1px solid #dbeafe;
+        color: #1e3a8a;
+      }
+
+      .callout.green {
+        background: var(--ok-bg);
+        border: 1px solid #a7f3d0;
+        color: var(--ok-ink);
+      }
+
+      .callout.amber {
+        background: var(--warn-bg);
+        border: 1px solid #fde68a;
+        color: var(--warn-ink);
+      }
+
+      .cs-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+      }
+
+      .cs-table th,
+      .cs-table td {
+        padding: 9px 10px;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+        vertical-align: top;
+      }
+
+      .cs-table th {
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .badge-prio {
+        display: inline-block;
+        padding: 2px 9px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+        background: var(--soft);
+        color: var(--blue);
+      }
+
+      .site-footer {
+        background: var(--surface);
+        border-top: 1px solid var(--line);
+        padding: 20px 0;
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      @media (max-width: 767.98px) {
+        .grid-4 {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="cs-top">
+      <div class="container py-3 d-flex align-items-center justify-content-between">
+        <a
+          href="index.html"
+          class="d-inline-flex align-items-center text-decoration-none text-dark fw-semibold small"
+        >
+          <i class="bi bi-arrow-left me-2"></i> Back to Work
+        </a>
+        <span class="small text-secondary fw-medium">ScholarTrack Case Study</span>
+      </div>
+    </header>
+
+    <main id="main-content" class="cs-wrap">
+      <div class="kicker">ScholarTrack · Independent Product Case Study</div>
+      <h1 class="cs-title">ScholarTrack — Student Scholarship Assistant</h1>
+      <p class="cs-lead">
+        Simplifying scholarship journeys by turning complex requirements, scattered information, and administrative uncertainty into clear, actionable steps.
+      </p>
+
+      <div class="pill-row">
+        <span class="pill">Product Discovery</span>
+        <span class="pill">EdTech</span>
+        <span class="pill">User Experience</span>
+        <span class="pill">MVP Strategy</span>
+      </div>
+
+      <!-- At a glance -->
+      <section class="cs-card">
+        <h2 class="h6 fw-bold mb-3">At a glance</h2>
+        <div class="grid-4">
+          <div class="mini-box">
+            <small>Target Users</small>
+            <strong>International Students</strong>
+          </div>
+          <div class="mini-box">
+            <small>Initial Market</small>
+            <strong>Italy</strong>
+          </div>
+          <div class="mini-box">
+            <small>Product Focus</small>
+            <strong>Application Readiness</strong>
+          </div>
+          <div class="mini-box">
+            <small>Doc Error Target</small>
+            <strong>30% (Hypothesis)</strong>
+          </div>
+        </div>
+        <div class="small text-secondary mt-2">
+          <strong>Product Stage:</strong> Concept &amp; MVP Proposal
+        </div>
+      </section>
+
+      <!-- Quick jump -->
+      <nav class="pill-row mt-3" aria-label="Sections">
+        <a class="pill" href="#sec-01">01 Overview</a>
+        <a class="pill" href="#sec-02">02 Context</a>
+        <a class="pill" href="#sec-03">03 Vision &amp; Metrics</a>
+        <a class="pill" href="#sec-04">04 Student Pain Points</a>
+        <a class="pill" href="#sec-05">05 How It Works</a>
+        <a class="pill" href="#sec-06">06 MVP Prioritization</a>
+        <a class="pill" href="#sec-07">07 User Experience</a>
+        <a class="pill" href="#sec-08">08 Feasibility &amp; Impact</a>
+      </nav>
+
+      <!-- 01 -->
+      <section class="cs-card" id="sec-01">
+        <h2><span class="sec-num">01</span> What This Is</h2>
+        <p class="text-secondary small">
+          An Associate Product Manager case study exploring how scholarship applications can become more accessible, transparent, and manageable for international students.
+        </p>
+        <p class="text-secondary small">
+          ScholarTrack is a proposed digital assistant that centralizes scholarship requirements, document checklists, deadlines, and application progress into one personalized workspace. Rather than replacing official scholarship portals, it acts as a preparation and guidance layer between students and scholarship authorities.
+        </p>
+        <div class="callout blue">
+          <strong>Core question:</strong> How might we help international students submit complete and accurate scholarship applications without missing critical requirements or deadlines?
+        </div>
+      </section>
+
+      <!-- 02 -->
+      <section class="cs-card" id="sec-02">
+        <h2><span class="sec-num">02</span> Background &amp; Why It Matters</h2>
+        <p class="text-secondary small">
+          For international students in Italy, scholarships are often essential to accessing higher education and managing living expenses. However, applying for regional scholarships can involve complex financial documentation, family income declarations, translations, legalization, and strict submission deadlines.
+        </p>
+        <p class="text-secondary small">
+          As an international master's student in Italy, my own experience navigating scholarship documentation highlighted the gap between receiving official instructions and understanding how to act on them.
+        </p>
+        <div class="grid-auto">
+          <div class="mini-box">
+            <small>Who is affected</small>
+            International students, first-year applicants, students from low-income households, and applicants with foreign financial documentation.
+          </div>
+          <div class="mini-box">
+            <small>Financial &amp; emotional impact</small>
+            Incomplete applications can create financial uncertainty, additional administrative costs, stress, and potential loss of scholarship eligibility.
+          </div>
+          <div class="mini-box">
+            <small>Core insight</small>
+            The problem is not simply access to information — it is understanding which information applies to an individual student and what action is required next.
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 -->
+      <section class="cs-card" id="sec-03">
+        <h2><span class="sec-num">03</span> Vision &amp; Metrics</h2>
+        <div class="callout green mt-0">
+          <strong>Product Vision:</strong> Make scholarship applications understandable, manageable, and less stressful for every international student.
+        </div>
+        <div class="callout blue">
+          <strong>North Star Metric:</strong> First-Pass Application Completeness Rate — the percentage of tracked applications accepted as complete during their initial documentation review, where outcomes are available.
+        </div>
+        <div class="grid-auto mt-3">
+          <div class="mini-box">
+            <small>Guiding principles</small>
+            <ul class="mb-0 ps-3 mt-1">
+              <li>Clarity over administrative complexity</li>
+              <li>Prevention over last-minute correction</li>
+              <li>Personalization over generic instructions</li>
+              <li>Verified information over assumptions</li>
+              <li>Accessibility and privacy by design</li>
+            </ul>
+          </div>
+          <div class="mini-box">
+            <small>Supporting metrics</small>
+            <ul class="mb-0 ps-3 mt-1">
+              <li>Document checklist completion rate</li>
+              <li>On-time submission rate</li>
+              <li>Documentation correction requests</li>
+              <li>Average application preparation time</li>
+              <li>Student confidence score</li>
+              <li>Weekly active applicants</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 -->
+      <section class="cs-card" id="sec-04">
+        <h2><span class="sec-num">04</span> Ground-Level Student Problems</h2>
+        <div class="grid-auto">
+          <div class="mini-box">
+            <strong>Fragmented information</strong>
+            <small>Requirements are spread across portals, notices, emails, PDFs, and chats.</small>
+          </div>
+          <div class="mini-box">
+            <strong>Complex documentation</strong>
+            <small>Hard to know which income, property, residence, or legalization papers apply.</small>
+          </div>
+          <div class="mini-box">
+            <strong>Deadline anxiety</strong>
+            <small>Separate dates for applications, uploads, corrections, and appeals.</small>
+          </div>
+          <div class="mini-box">
+            <strong>Language barriers</strong>
+            <small>Legal and administrative terms are difficult to interpret.</small>
+          </div>
+          <div class="mini-box">
+            <strong>Limited visibility</strong>
+            <small>Unclear what is missing, submitted, or needed next.</small>
+          </div>
+          <div class="mini-box">
+            <strong>Reactive fixes</strong>
+            <small>Errors often surface only after review, leaving little time.</small>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 -->
+      <section class="cs-card" id="sec-05">
+        <h2><span class="sec-num">05</span> How ScholarTrack Works</h2>
+        <ol class="small text-secondary mb-3">
+          <li><strong>Personalized onboarding:</strong> Select university, scholarship authority, academic year, and household context.</li>
+          <li><strong>Smart document checklist:</strong> Generate a tailored checklist from published requirements and student details.</li>
+          <li><strong>Document readiness tracking:</strong> Mark items as pending, obtained, translated, legalized, or ready.</li>
+          <li><strong>Deadline management:</strong> Surface upcoming dates and reminders for unfinished tasks.</li>
+          <li><strong>AI-assisted guidance:</strong> Explain complex rules in plain language with links to official sources.</li>
+          <li><strong>Application progress tracking:</strong> Log submissions, feedback, correction requests, and outcomes.</li>
+        </ol>
+        <div class="callout blue">
+          <strong>Student view:</strong> “Your application preparation is 80% complete. Two documents require attention. Your next submission deadline is approaching.”
+          <div class="small mt-1">
+            Readiness reflects checklist progress, not official eligibility or guaranteed approval.
+          </div>
+        </div>
+      </section>
+
+      <!-- 06 -->
+      <section class="cs-card" id="sec-06">
+        <h2><span class="sec-num">06</span> MVP Prioritization</h2>
+        <p class="text-secondary small">
+          Prioritized with <strong>MoSCoW</strong> to balance student value, complexity, privacy, and external dependencies. The MVP prevents avoidable documentation errors before adding heavy automation.
+        </p>
+        <div class="table-responsive">
+          <table class="cs-table">
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>User Value</th>
+                <th>Priority</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Personalized document checklist</td><td>High</td><td><span class="badge-prio">Must Have</span></td></tr>
+              <tr><td>Deadline tracker &amp; reminders</td><td>High</td><td><span class="badge-prio">Must Have</span></td></tr>
+              <tr><td>Document readiness status</td><td>High</td><td><span class="badge-prio">Must Have</span></td></tr>
+              <tr><td>Official source references</td><td>High</td><td><span class="badge-prio">Must Have</span></td></tr>
+              <tr><td>Application progress dashboard</td><td>High</td><td><span class="badge-prio">Must Have</span></td></tr>
+              <tr><td>AI-powered document explanations</td><td>High</td><td><span class="badge-prio">Should Have</span></td></tr>
+              <tr><td>Multilingual support</td><td>Medium–High</td><td><span class="badge-prio">Should Have</span></td></tr>
+              <tr><td>Automatic document verification</td><td>High</td><td><span class="badge-prio">Future Scope</span></td></tr>
+              <tr><td>Direct scholarship portal integration</td><td>High</td><td><span class="badge-prio">Future Scope</span></td></tr>
+              <tr><td>Student community forum</td><td>Medium</td><td><span class="badge-prio">Future Scope</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 07 -->
+      <section class="cs-card" id="sec-07">
+        <h2><span class="sec-num">07</span> Traditional Process vs. ScholarTrack</h2>
+        <div class="table-responsive">
+          <table class="cs-table">
+            <thead>
+              <tr>
+                <th>Dimension</th>
+                <th>Traditional Process</th>
+                <th>ScholarTrack</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Information</td><td>Multiple websites and PDFs</td><td>Centralized guidance</td></tr>
+              <tr><td>Documentation</td><td>Manual interpretation</td><td>Personalized checklist</td></tr>
+              <tr><td>Deadlines</td><td>Manual tracking</td><td>Automated reminders</td></tr>
+              <tr><td>Application progress</td><td>Scattered records</td><td>Unified dashboard</td></tr>
+              <tr><td>Language</td><td>Complex administrative terms</td><td>Simplified explanations</td></tr>
+              <tr><td>Error prevention</td><td>Often after official review</td><td>Proactive readiness checks</td></tr>
+              <tr><td>Student confidence</td><td>Uncertainty and stress</td><td>Clear next steps</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout amber">
+          <strong>Responsible AI:</strong> Explains requirements only — never decides legal eligibility. Edge cases go to official authorities.
+        </div>
+        <div class="callout green">
+          <strong>Privacy by design:</strong> MVP tracks readiness without requiring uploads of passports, income files, or family certificates.
+        </div>
+      </section>
+
+      <!-- 08 -->
+      <section class="cs-card" id="sec-08">
+        <h2><span class="sec-num">08</span> Feasibility, Impact &amp; Takeaway</h2>
+        <p class="text-secondary small">
+          <strong>Initial rollout:</strong> Pilot with international students applying for ER.GO scholarships in Emilia-Romagna, validate via interviews and usability testing, then expand to other Italian regions.
+        </p>
+        <div class="grid-auto mb-3">
+          <div class="mini-box">
+            <small>Roadmap</small>
+            <ul class="mb-0 ps-3 mt-1">
+              <li><strong>Phase 1 — Discovery:</strong> Interviews &amp; requirement mapping</li>
+              <li><strong>Phase 2 — MVP:</strong> Checklist, reminders &amp; dashboard</li>
+              <li><strong>Phase 3 — Intelligence:</strong> AI &amp; multilingual help</li>
+              <li><strong>Phase 4 — Expansion:</strong> More authorities &amp; partners</li>
+            </ul>
+          </div>
+          <div class="mini-box">
+            <small>Target student impact (hypotheses)</small>
+            <ul class="mb-0 ps-3 mt-1">
+              <li>30% fewer avoidable doc errors</li>
+              <li>25% less preparation time</li>
+              <li>Higher on-time submission rates</li>
+              <li>Stronger student confidence</li>
+            </ul>
+          </div>
+        </div>
+        <div class="callout blue">
+          <strong>Institutional impact &amp; risks:</strong> Fewer repetitive support tickets and less rework. Key risks include rule changes, AI misreadings, privacy exposure, and regional differences.
+        </div>
+        <p class="small text-secondary mt-3 mb-0">
+          <strong>Final takeaway:</strong> ScholarTrack turns scholarship prep from reactive guesswork into a clear, student-first workflow.
+        </p>
+      </section>
+
+      <section id="contact">
+        <div class="container">
+          <div class="row">
+            <div class="wrap">
+              <div class="cta">
+                <h2 class="h">Let’s work together</h2>
+                <p class="lead">
+                  Open to discussing digital products, AI-driven solutions, product strategy, and meaningful user problems.
+                </p>
+                <div class="small mt-3">
+                  <p class="special">
+                    <a href="mailto:uir791@gmail.com">Email Me</a> ·
+                    <a href="https://www.linkedin.com/in/omemairfan/" target="_blank" rel="noreferrer">View LinkedIn</a> ·
+                    Italy, Europe
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container d-flex flex-wrap justify-content-between gap-3">
+        <div>
+          <div class="fw-bold text-dark">Omema Irfan</div>
+        </div>
+        <div class="d-flex flex-wrap gap-3 small">
+          <a href="index.html" class="text-decoration-none text-secondary">Home</a>
+          <a href="mailto:uir791@gmail.com" class="text-decoration-none text-secondary">uir791@gmail.com</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
