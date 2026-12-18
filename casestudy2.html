@@ -1,505 +1,587 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Case Study - Public University Digital Platform</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MakeMyTrip — AI Trip Planning Assistant | Case Study</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="./css/style.css">
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <style>
+      :root {
+        --bg: #f8f7f4;
+        --surface: #ffffff;
+        --ink: #0f172a;
+        --muted: #525d73;
+        --line: #e5e7eb;
+        --blue: #0a5cff;
+        --soft: #eef4ff;
+        --ok-bg: #ecfdf5;
+        --ok-ink: #065f46;
+        --warn-bg: #fffbeb;
+        --warn-ink: #92400e;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .skip-link {
+        position: absolute;
+        left: -9999px;
+      }
+.special a {
+    color: #fff !important;
+    text-decoration: auto;
+    font-size: 16px;
+}
+.special p {
+    color: #fff !important;
+    text-decoration: auto;
+    font-size: 16px;
+}
+
+      .skip-link:focus {
+        left: 16px;
+        top: 16px;
+        z-index: 100;
+        background: var(--ink);
+        color: #fff;
+        padding: 8px 12px;
+        border-radius: 8px;
+      }
+
+      .top-nav {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        background: rgba(248, 247, 244, 0.92);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .cs-wrap {
+     max-width: 940px;
+        margin: 0 auto;
+        padding: 36px 16px 0px;
+      }
+
+      
+      .kicker {
+        font-size: 11.5px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--blue);
+      }
+
+      .cs-title {
+        font-size: clamp(30px, 4vw, 42px);
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        line-height: 1.12;
+        margin: 8px 0 12px;
+      }
+
+      .cs-lead {
+        font-size: 17px;
+        line-height: 1.6;
+        color: var(--muted);
+        margin: 0 0 16px;
+      }
+
+      .pill-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 20px;
+      }
+
+      .pill {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        color: #334155;
+        border-radius: 999px;
+        padding: 5px 12px;
+        font-size: 12.5px;
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .cs-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 22px 24px;
+        margin-top: 16px;
+      }
+
+      .cs-top {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        background: rgba(248, 247, 244, 0.92);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .cs-card h2 {
+        font-size: 19px;
+        font-weight: 800;
+        margin: 0 0 12px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .sec-num {
+        font-size: 12px;
+        font-weight: 800;
+        color: var(--blue);
+        background: var(--soft);
+        border-radius: 8px;
+        padding: 4px 8px;
+      }
+
+      .grid-auto {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+        gap: 12px;
+      }
+
+      .grid-4 {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .mini-box {
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 12px 14px;
+        font-size: 14px;
+      }
+
+      .mini-box small {
+        display: block;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .mini-box strong {
+        font-size: 16px;
+        color: var(--ink);
+      }
+
+      .callout {
+        border-radius: 12px;
+        padding: 12px 14px;
+        margin-top: 12px;
+        font-size: 14px;
+        line-height: 1.55;
+      }
+
+      .callout.blue {
+        background: var(--soft);
+        border: 1px solid #dbeafe;
+        color: #1e3a8a;
+      }
+
+      .callout.green {
+        background: var(--ok-bg);
+        border: 1px solid #a7f3d0;
+        color: var(--ok-ink);
+      }
+
+      .callout.amber {
+        background: var(--warn-bg);
+        border: 1px solid #fde68a;
+        color: var(--warn-ink);
+      }
+
+      .cs-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+      }
+
+      .cs-table th,
+      .cs-table td {
+        padding: 9px 10px;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+        vertical-align: top;
+      }
+
+      .cs-table th {
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .quote {
+        border-left: 3px solid var(--blue);
+        padding-left: 12px;
+        color: var(--muted);
+        font-size: 14px;
+        margin: 8px 0;
+      }
+
+
+      .pager-link {
+        display: block;
+        text-decoration: none;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 14px 16px;
+        color: var(--ink);
+      }
+
+      .site-footer {
+        background: var(--surface);
+        border-top: 1px solid var(--line);
+        padding: 20px 0;
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      @media (max-width: 767.98px) {
+        .grid-4 {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .pager-box {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
   </head>
-  <body style="background:#fff;">
-    <!-- BREADCRUMB -->
-    <section class="breadcrumbs">
-      <div class="container">
-        <a href="index.html" class="d-inline-flex align-items-center text-decoration-none">
-          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="m12 19-7-7 7-7"></path>
-            <path d="M19 12H5"></path>
-          </svg>
-          <span class="ms-2 fw-medium"> Back to Home </span>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+ <header class="cs-top">
+      <div class="container py-3 d-flex align-items-center justify-content-between">
+        <a href="index.html" class="d-inline-flex align-items-center text-decoration-none text-dark fw-semibold small">
+          <i class="bi bi-arrow-left me-2"></i> Back to Work
         </a>
+        <span class="small text-secondary fw-medium">MakeMyTrip Case Study</span>
       </div>
-    </section>
+    </header>
 
-    <!-- HERO SECTION -->
-    <section class="hero-section">
-      <div class="container">
-        <div class="row g-4 align-items-start">
-          <!-- LEFT CONTENT -->
-          <div class="col-lg-9">
-            <div class="content-box">
-              <h1> Public University Digital Platform</h1>
-              <p class="lead">A redesign project for Jinnah Sindh Medical University (JSMU), one of Pakistan’s leading public medical institutions, focused on restructuring information, simplifying navigation, updating content, and improving access to academic and healthcare services.</p>
-              <div class="row g-4 mt-1">
-                <!-- CLIENT -->
-                <div class="col-md-4">
-                  <div class="info">
-                    <div class="info-box">
-                      <!-- CLIENT ICON -->
-                      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path d="M10 12h4" />
-                        <path d="M10 8h4" />
-                        <path d="M14 21v-3a2 2 0 0 0-4 0v3" />
-                        <path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" />
-                        <path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" />
-                      </svg>
-                      <small>CLIENT:</small>
-                      <span class="info-content"> JSMU</span>
-                    </div>
-                  </div>
-                </div>
-                <!-- PERIOD -->
-                <div class="col-md-4">
-                  <div class="info">
-                    <div class="info-box">
-                      <!-- PERIOD ICON -->
-                      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <rect width="18" height="18" x="3" y="4" rx="2" />
-                        <path d="M16 2v4" />
-                        <path d="M8 2v4" />
-                        <path d="M3 10h18" />
-                      </svg>
-                      <small>PERIOD:</small>
-                      <span class="info-content"> 2023 </span>
-                    </div>
-                  </div>
-                </div>
-                <!-- PLATFORMS -->
-                <div class="col-md-4">
-                  <div class="info">
-                    <div class="info-box">
-                      <!-- PLATFORM ICON -->
-                      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path d="M18 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h8" />
-                        <path d="M7 19h5" />
-                        <rect width="6" height="10" x="16" y="12" rx="2" />
-                      </svg>
-                      <small>PLATFORMS:</small>
-                      <span class="info-content"> Web  </span>
-                    </div>
-                  </div>
-                </div>
-                <!-- ROLE -->
-                <div class="col-lg-6">
-                  <div class="info h-100">
-                    <div class="d-flex align-items-center gap-2 mb-3">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path d="M12 12h.01" />
-                        <path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
-                        <path d="M22 13a18.15 18.15 0 0 1-20 0" />
-                        <rect width="20" height="14" x="2" y="6" rx="2" />
-                      </svg>
-                      <small>ROLE DESCRIPTION</small>
-                    </div>
-                    <h4>Product Designer / UX Designer</h4>
-                    <p> Information architecture, content restructuring, UX improvements, navigation design, page redesign, content updates, interface refinement, stakeholder collaboration </p>
-                  </div>
-                </div>
-                <!-- STAGES -->
-                <div class="col-lg-6">
-                  <div class="info stages h-100">
-                    <div class="d-flex align-items-center gap-2 mb-3">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
-                        <path d="M2 12l10 5 10-5" />
-                        <path d="M2 17l10 5 10-5" />
-                      </svg>
-                      <small>WORK STAGES</small>
-                    </div>
-                    <div class="d-flex flex-column gap-1">
-                      <p style="background-color: rgba(160, 128, 234, 0.08); ">Website audit and content review</p>
-                      <p style="background-color: rgba(255, 149, 112, 0.08); ">Restructuring information across 11 departments</p>
-                      <p style="background-color: rgba(126, 194, 154, 0.08); ">Content hierarchy and navigation simplification</p>
-                      <p style="background-color: rgba(246, 191, 86, 0.09); ">Redesign of academic and admissions sections</p>
-                      <p style="background-color: rgba(255, 149, 112, 0.08); ">Department-level page organization</p>
-                      <p style="background-color: rgba(160, 128, 234, 0.08); ">Diagnostic service visibility improvements</p>
-                      <p style="background-color: rgba(246, 191, 86, 0.09); ">Interface refresh and usability improvements</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+    <main id="main-content" class="cs-wrap">
+  
+      <div class="kicker">MakeMyTrip · Product Case Study</div>
+      <h1 class="cs-title">MakeMyTrip — AI Trip Planning Assistant</h1>
+      <p class="cs-lead">
+        Designing a GenAI-powered collaborative travel planning experience that helps groups plan, budget, and book trips seamlessly.
+      </p>
+
+
+      <!-- Quick jump -->
+      <nav class="pill-row mt-3" aria-label="Sections">
+        <a class="pill" href="#sec-01">01 About</a>
+        <a class="pill" href="#sec-02">02 Objective</a>
+        <a class="pill" href="#sec-03">03 Why Planning</a>
+        <a class="pill" href="#sec-04">04 Landscape</a>
+        <a class="pill" href="#sec-05">05 Segment</a>
+        <a class="pill" href="#sec-06">06 Research</a>
+        <a class="pill" href="#sec-07">07 Personas</a>
+        <a class="pill" href="#sec-08">08 Problem</a>
+        <a class="pill" href="#sec-09">09 Validation</a>
+        <a class="pill" href="#sec-10">10 Solution</a>
+        <a class="pill" href="#sec-11">11 Flow</a>
+        <a class="pill" href="#sec-12">12 Architecture</a>
+        <a class="pill" href="#sec-13">13 Metrics</a>
+        <a class="pill" href="#sec-14">14 Risks</a>
+      </nav>
+
+      <!-- 01 -->
+      <section class="cs-card" id="sec-01">
+        <h2><span class="sec-num">01</span> About MakeMyTrip</h2>
+        <div class="grid-auto mb-3">
+          <div class="mini-box"><small>What is MMT?</small>Online platform for flights, buses, trains, hotels, and more.</div>
+          <div class="mini-box"><small>How does MMT earn?</small>Commission and ad fees from service providers.</div>
+          <div class="mini-box"><small>Industry</small>Online Travel and Tourism.</div>
+        </div>
+     
+        <table class="cs-table mb-2">
+          <thead>
+            <tr><th>Segment</th><th>Share (FY23 Revenue Split)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Flights</td><td>65%</td></tr>
+            <tr><td>Hotels</td><td>25%</td></tr>
+            <tr><td>Buses &amp; Railway</td><td>10%</td></tr>
+          </tbody>
+        </table>
+        <ul class="small text-secondary mb-0">
+          <li>Rise in disposable income and YOLO trend</li>
+          <li>Social media influence</li>
+          <li>Government initiatives promoting tourism</li>
+        </ul>
+      </section>
+
+      <!-- 02 -->
+      <section class="cs-card" id="sec-02">
+        <h2><span class="sec-num">02</span> Objective</h2>
+        <p class="mb-0 text-secondary">
+          As an Associate / Growth PM at MakeMyTrip, propose a practical GenAI solution that helps travelers plan trips and vacations smoothly.
+        </p>
+      </section>
+
+      <!-- 03 -->
+      <section class="cs-card" id="sec-03">
+        <h2><span class="sec-num">03</span> Why Should MMT Care About Planning?</h2>
+        <p class="text-secondary small">
+          Planning is where travelers decide where to go, how to commute, and what to do. Because MMT's revenue comes from the booking funnel, better planning directly supports more bookings.
+        </p>
+        <div class="callout blue">
+          <strong>Trip lifecycle:</strong> Dream → Plan → Book → Experience → Share
+        </div>
+        <div class="grid-auto mt-3">
+          <div class="mini-box"><small>Business outcome</small>Higher revenue via planning-to-booking conversion.</div>
+          <div class="mini-box"><small>Product outcomes</small>More bookings/users and new user acquisition.</div>
+        </div>
+      </section>
+
+      <!-- 04 -->
+      <section class="cs-card" id="sec-04">
+        <h2><span class="sec-num">04</span> Current Trip Planning Landscape</h2>
+        <div class="grid-auto">
+          <div class="mini-box">
+            <small>What exists today</small>
+            <ul class="mb-0 ps-3 mt-1">
+              <li>Curated destination itineraries</li>
+              <li>Agents for personalized plans</li>
+              <li>Season and budget discovery</li>
+            </ul>
           </div>
-          <!-- SIDEBAR -->
-          <div class="col-lg-3">
-            <div class="sidebar sticky-top">
-              <h6> ON THIS PAGE </h6>
-              <ul>
-                <li class="active"> <a href="#overviewAccordion" class="nav-link">Overview</a></li>
-                <li> <a href="#contextAccordion" class="nav-link"></a>Context</a> </li>
-                <li> <a href="#processAccordion" class="nav-link">Process</a> </li>
-                <li> <a href="#solutionAccordion" class="nav-link">Solution</a> </li>
-              </ul>
-            </div>
+          <div class="mini-box">
+            <small>Competitor patterns</small>
+            <ul class="mb-0 ps-3 mt-1">
+              <li>Saved hotel lists &amp; packages</li>
+              <li>Group shortlists &amp; chat bots</li>
+            </ul>
+          </div>
+          <div class="mini-box">
+            <small>Core planning jobs</small>
+            Research · Itinerary Creation · Budgeting · Collaboration
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-<!-- Overview Section -->
-    <section class="about-casestudy">
-      <div class="container">
-        <div class="row">
-          <div class="col-md-12 py-4 px-3">
-            <h3>Overview</h3>
-            <div class="accordion mt-4" id="overviewAccordion">
-              <!-- Item 1 -->
-              <div class="accordion-item">
-                <h2 class="accordion-header" id="headingOverviewOne">
-                  <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOverviewOne" aria-expanded="true" aria-controls="collapseOverviewOne">
-                    Problem
-                  </button>
-                </h2>
-                <div id="collapseOverviewOne" class="accordion-collapse collapse show" aria-labelledby="headingOverviewOne" data-bs-parent="#overviewAccordion">
-                  <div class="accordion-body">
-                   A redesign project for one of Pakistan’s leading medical universities focused on improving information access, restructuring content, simplifying navigation, and supporting academic and healthcare services.
+      <!-- 05 -->
+      <section class="cs-card" id="sec-05">
+        <h2><span class="sec-num">05</span> Target Segment</h2>
+        <p class="text-secondary small">
+          Traveler segments include Business, Leisure, Solo, and Group Travelers. Group travelers have higher spend and coordination needs, making them a strong growth bet.
+        </p>
+        <ul class="small text-secondary mb-0">
+          <li>Collaborating to finalize dates, stays, and commute</li>
+          <li>Comparing prices across options</li>
+          <li>Budgeting and splitting costs</li>
+        </ul>
+      </section>
 
-The platform included 11 academic departments, each with independent content, pages, announcements, programs, and information requirements. The challenge was creating a consistent experience while maintaining department-level flexibility.
-                  </div>
-                </div>
-              </div>
-              <!-- Item 2 -->
-              <div class="accordion-item">
-                <h2 class="accordion-header" id="headingOverviewTwo">
-                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOverviewTwo" aria-expanded="false" aria-controls="collapseOverviewTwo">
-                    Goal
-                  </button>
-                </h2>
-                <div id="collapseOverviewTwo" class="accordion-collapse collapse" aria-labelledby="headingOverviewTwo" data-bs-parent="#overviewAccordion">
-                  <div class="accordion-body">
-                    Create a structured digital experience that improves discoverability, supports institutional communication, and provides clearer access to academic and healthcare information.
-                  </div>
-                </div>
-              </div>
-              <!-- Item 3 -->
-              <div class="accordion-item">
-                <h2 class="accordion-header" id="headingOverviewThree">
-                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOverviewThree" aria-expanded="false" aria-controls="collapseOverviewThree">
-                    Product
-                  </button>
-                </h2>
-                <div id="collapseOverviewThree" class="accordion-collapse collapse" aria-labelledby="headingOverviewThree" data-bs-parent="#overviewAccordion">
-                  <div class="accordion-body">
-                    A public university website covering:
-                    <ul class="mt-2 mb-0">
-                      <li>Admissions</li>
-                      <li>Institutes and departments</li>
-                      <li>Academic information</li>
-                      <li>Research sections</li>
-                      <li>Student resources</li>
-                      <li>Events and notices</li>
-                      <li>Diagnostic laboratory access</li>
-                      <li>Public healthcare services</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </div>
+      <!-- 06 -->
+      <section class="cs-card" id="sec-06">
+        <h2><span class="sec-num">06</span> Research</h2>
+        <p class="text-secondary small">
+          Surveyed 53 travelers and ran 7 1:1 interviews on group trip planning.
+        </p>
+        <div class="grid-4 mb-3">
+          <div class="mini-box"><strong>76%</strong><small>Millennials &amp; Gen Z</small></div>
+          <div class="mini-box"><strong>80%</strong><small>Book tickets online</small></div>
+          <div class="mini-box"><strong>58%</strong><small>2–4 trips / year</small></div>
+          <div class="mini-box"><strong>85%</strong><small>Travel with group</small></div>
+        </div>
+        <div class="grid-auto mb-3">
+          <div class="mini-box">
+            <small>Personalities</small>
+            36% detail planners · 52% go-with-the-flow · 12% low-effort
+          </div>
+          <div class="mini-box">
+            <small>Top pain points</small>
+            52% itinerary · 60% alignment · 65% dates/stay/commute · 50% chat overload
           </div>
         </div>
-      </div>
-    </section>
+        <p class="quote">“I get lost in WhatsApp chats while planning with my friends.”</p>
+        <p class="quote">“It's so difficult to update the group about the plan and get them on the same page.”</p>
+        <p class="small text-secondary mb-0">
+          <strong>Secondary insight:</strong> 71% prefer independent planning, 57% like a planned itinerary, and users often juggle 7+ apps.
+        </p>
+      </section>
 
-    <!-- Context Section -->
-    <section class="about-casestudy">
-      <div class="container">
-        <div class="row">
-          <div class="col-md-12 py-4 px-3">
-            <h3>Context</h3>
-            <div class="accordion mt-4" id="contextAccordion">
-              <!-- Item 1 -->
-              <div class="accordion-item">
-                <h2 class="accordion-header" id="headingContextOne">
-                  <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseContextOne" aria-expanded="true" aria-controls="collapseContextOne">
-                    Users
-                  </button>
-                </h2>
-                <div id="collapseContextOne" class="accordion-collapse collapse show" aria-labelledby="headingContextOne" data-bs-parent="#contextAccordion">
-                  <div class="accordion-body">
-                    <ul>
-                      <li>Prospective students</li>
-                      <li>Current students</li>
-                      <li>Faculty members</li>
-                      <li>Researchers</li>
-                      <li>Administrative teams</li>
-                      <li>Patients using diagnostic services</li>
-                      <li>Parents and visitors</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-              <!-- Item 2 -->
-              <div class="accordion-item">
-                <h2 class="accordion-header" id="headingContextTwo">
-                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseContextTwo" aria-expanded="false" aria-controls="collapseContextTwo">
-                    Challenges
-                  </button>
-                </h2>
-                <div id="collapseContextTwo" class="accordion-collapse collapse" aria-labelledby="headingContextTwo" data-bs-parent="#contextAccordion">
-                  <div class="accordion-body">
-                    <ul>
-                      <li>Large information volume across 11 departments</li>
-                      <li>Independent academic content and pages</li>
-                      <li>Multiple user groups</li>
-                      <li>Public-sector information hierarchy</li>
-                      <li>Frequent notices and updates</li>
-                      <li>Academic and healthcare information coexistence</li>
-                      <li>Navigation across departments and services</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </div>
+      <!-- 07 -->
+      <section class="cs-card" id="sec-07">
+        <h2><span class="sec-num">07</span> Personas &amp; Trip Planning Journey</h2>
+        <div class="grid-auto mb-3">
+          <div class="mini-box">
+            <strong>Aisha (Primary Planner)</strong>
+            <small>Organized · Wants easy sharing &amp; fewer apps</small>
+          </div>
+          <div class="mini-box">
+            <strong>Vicky (Group Member)</strong>
+            <small>Easy-going · Wants clear updates without chat clutter</small>
           </div>
         </div>
-      </div>
-    </section>
+        <ol class="small text-secondary mb-0">
+          <li><strong>Research places:</strong> Explore vibe and shortlist destinations.</li>
+          <li><strong>Finalize stay:</strong> Compare stays within budget and track links.</li>
+          <li><strong>Finalize commute:</strong> Lock flights/trains/buses early.</li>
+          <li><strong>Finalize itinerary:</strong> Build and edit a shared day-by-day plan.</li>
+          <li><strong>Make bookings:</strong> Track who booked what and share tickets.</li>
+        </ol>
+      </section>
 
-    <!-- Process Section -->
-    <section class="about-casestudy">
-      <div class="container">
-        <div class="row">
-          <div class="col-md-12 py-4 px-3">
-            <h3>Process</h3>
-            <div class="accordion mt-4" id="processAccordion">
-              <!-- Item 1 -->
-              <div class="accordion-item">
-                <h2 class="accordion-header" id="headingProcessOne">
-                  <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseProcessOne" aria-expanded="true" aria-controls="collapseProcessOne">
-                    Research
-                  </button>
-                </h2>
-                <div id="collapseProcessOne" class="accordion-collapse collapse show" aria-labelledby="headingProcessOne" data-bs-parent="#processAccordion">
-                  <div class="accordion-body">
-                    <p>The work focused on understanding how institutional information should be organized and accessed.</p>
-                    <p>Activities included:</p>
-                    <ul>
-                      <li>Review of university websites and education portals</li>
-                      <li>Analysis of admissions and academic journeys</li>
-                      <li>Content grouping and hierarchy planning</li>
-                      <li>Mapping high-priority pages and services</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-              <!-- Item 2: Architecture -->
-              <div class="accordion-item">
-                <h2 class="accordion-header" id="headingProcessTwo">
-                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseProcessTwo" aria-expanded="false" aria-controls="collapseProcessTwo">
-                    Architecture
-                  </button>
-                </h2>
-                <div id="collapseProcessTwo" class="accordion-collapse collapse" aria-labelledby="headingProcessTwo" data-bs-parent="#processAccordion">
-                  <div class="accordion-body">
-                    <div class="row align-items-center">
-                      <div class="col-md-6 mb-3 mb-md-0">
-                        The redesign required organizing information across:
-                        <ul class="mt-2">
-                          <li>Admissions structure</li>
-                         <li>11 departmental structures</li>
-                          <li>Department navigation</li>
-                          <li>Research pages</li>
-                          <li>Student services</li>
-                          <li>Academic notices</li>
-                          <li>Event updates</li>
-                          <li>Diagnostic laboratory access</li>
-                          <li>Contact and support areas</li>
-                        </ul>
-                        <p class="mt-2 mb-0">Each department maintained separate pages and content while following a unified system.
+      <!-- 08 -->
+      <section class="cs-card" id="sec-08">
+        <h2><span class="sec-num">08</span> Problem Statement</h2>
+        <div class="callout blue mt-0">
+          Group travelers struggle to create and finalize itineraries because stay, commute, dates, and budgets live across disconnected tools instead of one shared workspace.
+        </div>
+      </section>
 
-The goal was balancing consistency, scalability, and information clarity.</p>
-                      </div>
-                      <div class="col-md-6 text-center">
-                        <img src="./img/jsmu-nav.jpeg" alt="Information Architecture and Workflows Diagram" class="img-fluid rounded shadow-sm">
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <!-- Item 3: Design Decisions -->
-              <div class="accordion-item">
-                <h2 class="accordion-header" id="headingProcessFour">
-                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseProcessFour" aria-expanded="false" aria-controls="collapseProcessFour">
-                    Design Decisions
-                  </button>
-                </h2>
-                <div id="collapseProcessFour" class="accordion-collapse collapse" aria-labelledby="headingProcessFour" data-bs-parent="#processAccordion">
-                  <div class="accordion-body">
-                    <div class="row align-items-center">
-                      <div class="col-md-12 mb-3 mb-md-0">
-                        Several decisions focused on clarity and accessibility:
-                        <ul class="mt-2">
-                          <li>Prioritized admissions visibility</li>
-                          <li>Grouped academic resources by purpose</li>
-                          <li>Reduced navigation depth</li>
-                          <li>Highlighted notices and announcements</li>
-                          <li>Improved access to healthcare and diagnostic services</li>
-                          <li>Structured content for mobile users</li>
-                        </ul>
-                      </div>
-                      <div class="col-md-12">
-                        <img src="./img/jsmu-feed.PNG" alt="Design Decision Visual" class="img-fluid rounded shadow-sm">
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+      <!-- 09 -->
+      <section class="cs-card" id="sec-09">
+        <h2><span class="sec-num">09</span> Is This a Real Problem?</h2>
+        <ul class="small text-secondary mb-2">
+          <li>52% struggle to create an itinerary; 60% struggle to align the group</li>
+          <li>Users switch across 7+ tools and lose track of decisions</li>
+          <li>Group demand and competitor AI planners make timing urgent</li>
+        </ul>
+        <div class="grid-auto">
+          <div class="mini-box"><small>User value</small>Less stress, faster consensus, shared bookings.</div>
+          <div class="mini-box"><small>MMT value</small>Group-led new users, higher conversion, cross-sell.</div>
+        </div>
+      </section>
+
+      <!-- 10 -->
+      <section class="cs-card" id="sec-10">
+        <h2><span class="sec-num">10</span> Proposed Solution</h2>
+        <p class="text-secondary small">
+          Compared <strong>AI Quiz Trip Planner</strong> (fast auto-generated plan) vs. <strong>Smart Group Trip Planner</strong> (save options, vote as a group, then generate itinerary).
+        </p>
+        <table class="cs-table">
+          <thead>
+            <tr><th>Factor</th><th>AI Quiz Planner</th><th>Smart Group Trip Planner</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>User Pull / Impact</td><td>Medium</td><td>High (group voting &amp; ownership)</td></tr>
+            <tr><td>Usability Risk</td><td>Low</td><td>Medium (extra voting step)</td></tr>
+            <tr><td>Upsell Fit</td><td>Medium</td><td>High (stays + commute in one flow)</td></tr>
+          </tbody>
+        </table>
+        <div class="callout green">
+          <strong>Selected bet:</strong> Smart Group Trip Planner — keeps user control while using AI to draft the final itinerary.
+        </div>
+      </section>
+
+      <!-- 11 -->
+      <section class="cs-card" id="sec-11">
+        <h2><span class="sec-num">11</span> How the Solution Looks</h2>
+        <ol class="small text-secondary mb-0">
+          <li>Create a trip and share a link with friends.</li>
+          <li>Enter dates and explore AI destination ideas.</li>
+          <li>Suggest options (e.g., Barcelona vs. Pamplona) and vote.</li>
+          <li>Shortlist stays and commute; auto-notify the group on bookings.</li>
+          <li>Generate and tweak the day-by-day itinerary with AI.</li>
+        </ol>
+      </section>
+
+      <!-- 12 -->
+      <section class="cs-card" id="sec-12">
+        <h2><span class="sec-num">12</span> High-Level Architecture</h2>
+        <p class="text-secondary small mb-0">
+          Client → Load Balancer → Application Server → AI Itinerary Service + Trip/Itinerary DB + Cloud Storage → Fetch saved preferences &amp; live MMT options → Render shared plan.
+        </p>
+      </section>
+
+      <!-- 13 -->
+      <section class="cs-card" id="sec-13">
+        <h2><span class="sec-num">13</span> Success Metrics</h2>
+        <div class="grid-auto">
+          <div class="mini-box"><small>North Star</small>Bookings completed via Trip Planner</div>
+          <div class="mini-box"><small>L1 / Adoption</small>New users via invites; % trips with bookings</div>
+          <div class="mini-box"><small>L2 / Engagement</small>% AI suggestions booked; AI itinerary drafts</div>
+          <div class="mini-box"><small>Guardrails</small>% trips with zero bookings; AI latency</div>
+        </div>
+      </section>
+
+      <!-- 14 -->
+      <section class="cs-card" id="sec-14">
+        <h2><span class="sec-num">14</span> Risks &amp; Mitigations</h2>
+        <div class="callout amber mt-0">
+          <strong>Irrelevant AI picks:</strong> Add thumbs up/down feedback and filter chips to refine results.
+        </div>
+        <div class="callout amber">
+          <strong>External bookings missing:</strong> Allow manual entry or email forward imports into the itinerary.
+        </div>
+      </section>
+
+      
+
+      <section id="contact">
+        <div class="container">
+          <div class="row">
+                    <div class="wrap">
+                    <div class="cta">
+                        <h2 class="h">Let’s work together</h2>
+                        <p class="lead">
+                            Open to discussing products, AI workflows, and growth problems.
+                        </p>
+                        
+            <div class="small mt-3">
+              <p class="special">  <a href="mailto:uir791@gmail.com" >Email Me</a> · <a
+                href="https://www.linkedin.com/in/omemairfan/"
+                target="_blank">View LinkedIn</a> · Italy, Europe</p>
             </div>
+                        
+                      
+                    </div>
+                </div>
           </div>
         </div>
-      </div>
     </section>
+    </main>
 
-    <!-- Solution Section -->
-    <section class="about-casestudy">
-      <div class="container">
-        <div class="row">
-          <div class="col-md-12 py-4 px-3">
-            <h3>Solution</h3>
-            <div class="accordion mt-4" id="solutionAccordion">
-              <!-- Item 1: Academic Experience -->
-              <div class="accordion-item">
-                <h2 class="accordion-header" id="headingSolutionOne">
-                  <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolutionOne" aria-expanded="true" aria-controls="collapseSolutionOne">
-                    Academic Experience
-                  </button>
-                </h2>
-                <div id="collapseSolutionOne" class="accordion-collapse collapse show" aria-labelledby="headingSolutionOne" data-bs-parent="#solutionAccordion">
-                  <div class="accordion-body">
-                    <div class="row align-items-center">
-                      <div class="col-md-6 mb-3 mb-md-0">
-                    
-                        <strong>Department Experience</strong>
-                        <p>Created a structured framework for 11 departments, allowing:</p>
-                         <ul>
-                          <li>Individual department pages</li>
-                          <li>Separate academic information</li>
-                          <li>Program visibility</li>
-                          <li>Faculty content organization</li>
-                          <li>Department-specific announcements</li>
-                          <li>Shared navigation patterns</li>
-                        </ul>
-                      </div>
-                      <div class="col-md-6 text-center">
-                        <img src="./img/jsmu-admission.PNG" alt="Academic Experience Interface" class="img-fluid rounded shadow-sm">
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <!-- Item 2: Information System -->
-              <div class="accordion-item">
-                <h2 class="accordion-header" id="headingSolutionTwo">
-                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolutionTwo" aria-expanded="false" aria-controls="collapseSolutionTwo">
-                    Information System
-                  </button>
-                </h2>
-                <div id="collapseSolutionTwo" class="accordion-collapse collapse" aria-labelledby="headingSolutionTwo" data-bs-parent="#solutionAccordion">
-                  <div class="accordion-body">
-                    <div class="row align-items-center">
-                      <div class="col-md-6 mb-3 mb-md-0">
-                        <p>Organized university content into clear navigation layers:</p>
-                        <strong class="d-block my-2">Academic Information → Departments → Services → Updates → Resources</strong>
-                        <p class="mt-2 mb-0">This reduced content fragmentation.</p>
-                      </div>
-                      <div class="col-md-6 text-center">
-                        <img src="./img/jsmu-faculty-deprt.PNG" alt="Information System Layout" class="img-fluid rounded shadow-sm">
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <!-- Item 3: Diagnostic Services Integration -->
-              <div class="accordion-item">
-                <h2 class="accordion-header" id="headingSolutionThree">
-                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolutionThree" aria-expanded="false" aria-controls="collapseSolutionThree">
-                    Diagnostic Services Integration
-                  </button>
-                </h2>
-                <div id="collapseSolutionThree" class="accordion-collapse collapse" aria-labelledby="headingSolutionThree" data-bs-parent="#solutionAccordion">
-                  <div class="accordion-body">
-                    <div class="row align-items-center">
-                      <div class="col-md-6 mb-3 mb-md-0">
-                        <p>The platform included visibility for diagnostic and laboratory services, allowing users to access healthcare information alongside university content.</p>
-                        <p class="mb-0">JSMU diagnostic services include laboratory and blood bank functions together with multiple clinical areas.</p>
-                      </div>
-                      <div class="col-md-6 text-center">
-                        <img src="./img/diagnostic.PNG" alt="Diagnostic Services Integration View" class="img-fluid rounded shadow-sm">
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <!-- Item 4: Results -->
-              <div class="accordion-item">
-                <h2 class="accordion-header" id="headingSolutionFive">
-                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolutionFive" aria-expanded="false" aria-controls="collapseSolutionFive">
-                    Results
-                  </button>
-                </h2>
-                <div id="collapseSolutionFive" class="accordion-collapse collapse" aria-labelledby="headingSolutionFive" data-bs-parent="#solutionAccordion">
-                  <div class="accordion-body">
-                    <p>Project outcomes focused on:</p>
-                    <p style="background-color: rgba(160, 128, 234, 0.08);  padding: 5px; margin-bottom: 5px;">Improved content organization</p>
-                    <p style="background-color: rgba(126, 194, 154, 0.08);  padding: 5px; margin-bottom: 5px;">Better access to admissions information</p>
-                    <p style="background-color: rgba(246, 191, 86, 0.09);  padding: 5px; margin-bottom: 5px;">Clearer navigation structure</p>
-                    <p style="background-color: rgba(255, 149, 112, 0.08);  padding: 5px; margin-bottom: 5px;">Reduced information fragmentation</p>
-                    <p style="background-color: rgba(160, 128, 234, 0.08);  padding: 5px; margin-bottom: 5px;">Better visibility of healthcare services</p>
-                  </div>
-                </div>
-              </div>
-              <!-- Item 5: Reflection / Outcome -->
-              <div class="accordion-item">
-                <h2 class="accordion-header" id="headingSolutionSix">
-                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolutionSix" aria-expanded="false" aria-controls="collapseSolutionSix">
-                    Reflection / Outcome
-                  </button>
-                </h2>
-                <div id="collapseSolutionSix" class="accordion-collapse collapse" aria-labelledby="headingSolutionSix" data-bs-parent="#solutionAccordion">
-                  <div class="accordion-body">
-                    <p>The project focused on information architecture and institutional content management rather than visual redesign alone.</p>
-                    <p>The case demonstrates experience in:</p>
-                    <ul>
-                      <li>Educational platforms</li>
-                      <li>Public-sector products</li>
-                      <li>Healthcare information systems</li>
-                      <li>Information architecture</li>
-                      <li>Content hierarchy</li>
-                      <li>Multi-department experiences</li>
-                      <li>Large-scale website restructuring</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+     <footer class="site-footer">
+      <div class="container d-flex flex-wrap justify-content-between gap-3">
+        <div>
+          <div class="fw-bold text-dark">Omema Irfan</div>
         </div>
-      </div>
-    </section>
-
-        <!-- FOOTER -->
-    <footer class="site-footer mt-3">
-      <div class="container-fluid px-lg-5">
-        <div class="footer-wrap">
-          <!-- LEFT -->
-          <div class="footer-left"> © 2026 Designed and Coded by Oméma Irfan. </div>
-          <!-- RIGHT -->
-          <div class="footer-right">
-            <a href="mailto:uir791@gmail.com" class="footer-mail"> uir791@gmail.com </a>
-            <p class="footer-icon">
-              <i class="bi bi-linkedin"></i>
-            </p>
-            <p class="footer-icon">
-              <i class="bi bi-github"></i>
-            </p>
-          </div>
+        <div class="d-flex flex-wrap gap-3 small">
+          <a href="index.html" class="text-decoration-none text-secondary">Home</a>
+          <a href="mailto:uir791@gmail.com" class="text-decoration-none text-secondary">uir791@gmail.com</a>
         </div>
       </div>
     </footer>
+
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   </body>
 </html>
