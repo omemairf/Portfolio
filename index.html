@@ -10,6 +10,9 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
     <!-- Google Font -->
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <!-- GLIGHTBOX CSS -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css" />
@@ -20,7 +23,7 @@
 <nav class="custom-navbar" aria-label="Primary navigation">
   <div class="nav-inner">
     <div class="profile-wrap">
-      <img src="./img/cv-me.jpeg" alt="Omema Irfan" class="profile-img">
+      
       <div class="brand-name">Omema Irfan</div>
     </div>
 
@@ -38,38 +41,27 @@
     </button>
 
     <div class="nav-right" id="navMenu">
-      <a href="#websites">Websites</a>
-      <a href="#design">Product design</a>
-      <a href="#pm">Project management</a>
-      <a href="#skills">Skills</a>
+      <a href="#split-showcase">How I work</a>
+       <a href="#websites">Projects</a>
+       <a href="#selected-work">Product Work</a>
       <a href="#contact">Contact</a>
-
-      <a href="mailto:uir791@gmail.com" class="email"><i class="bi bi-envelope-fill"></i></a>
-
-      <div class="nav-socials">
-
-        <a href="https://www.linkedin.com/in/omemairfan" target="_blank" rel="noopener noreferrer" class="social" aria-label="LinkedIn">
-          <i class="bi bi-linkedin"></i>
-        </a>
-      </div>
     </div>
   </div>
 </nav>
     <!-- HERO -->
     <section class="hero">
       <div class="hero-box">
-        <div class="blur-shape"></div>
-        <div class="container-fluid">
+        <div class="container">
           <div class="row align-items-center">
             <!-- LEFT -->
-            <div class="col-lg-6">
+            <div class="col-lg-7">
               <div class="hero-content">
-                <h1>I build <span class="grad">beautiful interfaces</span> and keep projects on track.</h1>
-                <p class="hero-text">Product-minded Frontend Engineer who take someone's pain point and ship the product, with AI writing the code and me deciding what matters.</p>
-                <div class="btns"><a class="btn p" href="#websites">See my websites</a><a class="btn s" href="#contact">Get in touch</a></div>
+                <h1>I bridge the gap between what <b>technology</b> can do and what <b>people actually need</b>.</h1>
+                <p class="hero-text">Associate Product Manager with a Software Engineering background, passionate about understanding users, solving meaningful problems, and translating insights into scalable product solutions.</p>
+                <div class="btns"><a class="btn p" href="#contact">Get in touch</a></div>
               </div>
             </div>
-            <div class="col-lg-6">
+            <div class="col-lg-5">
              <div class="board" aria-label="Interactive sprint board">
                   <h3>Sprint board: tap a card to move it forward</h3>
                   <div class="cols" id="cols"></div>
@@ -81,309 +73,244 @@
       </div>
     </section>
 
-   <!-- design -->
-    <section id="design">
-    <div class="wrap">
-        <h2 class="h">Product design</h2>
-        <p class="lead">
-            One sample case study, from research to tested prototype: a mobile checkout redesign for an online fashion
-            store.
-        </p>
-        <div class="tabs" id="dtabs" role="tablist" aria-label="Design stages">
-            <button role="tab" aria-selected="true">Research</button
-            ><button role="tab" aria-selected="false">Wireframes</button
-            ><button role="tab" aria-selected="false">UI design</button
-            ><button role="tab" aria-selected="false">Test and learn</button>
+
+
+    <section class="split-showcase" aria-label="Product design and project management" id="split-showcase">
+      <div class="container">
+        <div class="row g-4 align-items-start">
+          <!-- LEFT 6 COLUMNS: Product design -->
+          <div class="col-lg-5">
+            <div id="design" class="wrap">
+              <h2 class="h">Product design</h2>
+              <p class="lead">
+                One sample case study, from research to tested prototype: a mobile checkout redesign for an online fashion
+                store.
+              </p>
+
+              <div class="tabs" id="dtabs" role="tablist" aria-label="Design stages">
+                <button type="button" role="tab" aria-selected="true">Research</button>
+                <button type="button" role="tab" aria-selected="false">Wireframes</button>
+                <button type="button" role="tab" aria-selected="false">UI design</button>
+                <button type="button" role="tab" aria-selected="false">Test and learn</button>
+              </div>
+
+              <div class="file">
+                <div class="panel dp">
+                  <div class="two">
+                    <div>
+                      <b>Persona: Sara, 27</b>
+                      <p>
+                        Shops on her phone during her commute. Wants to pay in under a minute and hates retyping details.
+                      </p>
+                    </div>
+                    <div>
+                      <b>Problems found</b>
+                      <ul>
+                        <li>Checkout has 5 steps</li>
+                        <li>Forced account creation</li>
+                        <li>Shipping cost shown only at the end</li>
+                      </ul>
+                    </div>
+                    <div>
+                      <b>Goal</b>
+                      <p>Fewer steps, no surprises, one-thumb use on a small screen.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="panel dp" hidden>
+                  <div class="phones">
+                    <div class="ph">
+                      <svg viewBox="0 0 120 220" role="img" aria-hidden="true">
+                        <rect x="3" y="3" width="114" height="214" rx="16" fill="var(--surface)" stroke="var(--line)" stroke-width="2" />
+                        <rect x="42" y="9" width="36" height="5" rx="3" fill="var(--line)" />
+                        <rect x="14" y="26" width="92" height="10" rx="3" fill="var(--line)" />
+                        <rect x="14" y="48" width="26" height="26" rx="4" fill="var(--line)" />
+                        <rect x="46" y="52" width="60" height="6" rx="3" fill="var(--line)" />
+                        <rect x="46" y="64" width="38" height="6" rx="3" fill="var(--line)" />
+                        <rect x="14" y="84" width="26" height="26" rx="4" fill="var(--line)" />
+                        <rect x="46" y="88" width="60" height="6" rx="3" fill="var(--line)" />
+                        <rect x="46" y="100" width="38" height="6" rx="3" fill="var(--line)" />
+                        <rect x="14" y="186" width="92" height="20" rx="5" fill="none" stroke="var(--muted)" stroke-dasharray="4 3" />
+                      </svg>
+                      Bag
+                    </div>
+                    <div class="ph">
+                      <svg viewBox="0 0 120 220" role="img" aria-hidden="true">
+                        <rect x="3" y="3" width="114" height="214" rx="16" fill="var(--surface)" stroke="var(--line)" stroke-width="2" />
+                        <rect x="42" y="9" width="36" height="5" rx="3" fill="var(--line)" />
+                        <rect x="14" y="26" width="92" height="10" rx="3" fill="var(--line)" />
+                        <rect x="14" y="48" width="26" height="26" rx="4" fill="var(--line)" />
+                        <rect x="46" y="52" width="60" height="6" rx="3" fill="var(--line)" />
+                        <rect x="46" y="64" width="38" height="6" rx="3" fill="var(--line)" />
+                        <rect x="14" y="84" width="26" height="26" rx="4" fill="var(--line)" />
+                        <rect x="46" y="88" width="60" height="6" rx="3" fill="var(--line)" />
+                        <rect x="46" y="100" width="38" height="6" rx="3" fill="var(--line)" />
+                        <rect x="14" y="120" width="26" height="26" rx="4" fill="var(--line)" />
+                        <rect x="46" y="124" width="60" height="6" rx="3" fill="var(--line)" />
+                        <rect x="46" y="136" width="38" height="6" rx="3" fill="var(--line)" />
+                        <rect x="14" y="186" width="92" height="20" rx="5" fill="none" stroke="var(--muted)" stroke-dasharray="4 3" />
+                      </svg>
+                      Delivery
+                    </div>
+                    <div class="ph">
+                      <svg viewBox="0 0 120 220" role="img" aria-hidden="true">
+                        <rect x="3" y="3" width="114" height="214" rx="16" fill="var(--surface)" stroke="var(--line)" stroke-width="2" />
+                        <rect x="42" y="9" width="36" height="5" rx="3" fill="var(--line)" />
+                        <rect x="14" y="26" width="92" height="10" rx="3" fill="var(--line)" />
+                        <rect x="14" y="48" width="26" height="26" rx="4" fill="var(--line)" />
+                        <rect x="46" y="52" width="60" height="6" rx="3" fill="var(--line)" />
+                        <rect x="46" y="64" width="38" height="6" rx="3" fill="var(--line)" />
+                        <rect x="14" y="84" width="26" height="26" rx="4" fill="var(--line)" />
+                        <rect x="46" y="88" width="60" height="6" rx="3" fill="var(--line)" />
+                        <rect x="46" y="100" width="38" height="6" rx="3" fill="var(--line)" />
+                        <rect x="14" y="186" width="92" height="20" rx="5" fill="none" stroke="var(--muted)" stroke-dasharray="4 3" />
+                      </svg>
+                      Payment
+                    </div>
+                  </div>
+                  <p class="note">Low-fidelity layouts to agree on structure before any colour or branding.</p>
+                </div>
+
+                <div class="panel dp" hidden>
+                  <div class="phones">
+                    <div class="ph">
+                      <svg viewBox="0 0 120 220" role="img" aria-hidden="true">
+                        <rect x="3" y="3" width="114" height="214" rx="16" fill="var(--surface)" stroke="var(--line)" stroke-width="2" />
+                        <rect x="42" y="9" width="36" height="5" rx="3" fill="var(--line)" />
+                        <text x="14" y="34" font-size="11" font-weight="700" fill="var(--ink)">Your bag</text>
+                        <rect x="14" y="48" width="30" height="30" rx="6" fill="var(--soft)" />
+                        <rect x="50" y="54" width="50" height="6" rx="3" fill="var(--ink)" />
+                        <rect x="50" y="66" width="30" height="5" rx="3" fill="var(--line)" />
+                        <rect x="14" y="88" width="30" height="30" rx="6" fill="var(--soft)" />
+                        <rect x="50" y="94" width="50" height="6" rx="3" fill="var(--ink)" />
+                        <rect x="50" y="106" width="30" height="5" rx="3" fill="var(--line)" />
+                        <text x="14" y="150" font-size="9" fill="var(--muted)">Total</text>
+                        <text x="86" y="150" font-size="10" font-weight="700" fill="var(--ink)">€ 89</text>
+                        <rect x="14" y="186" width="92" height="20" rx="6" fill="var(--blue)" />
+                        <text x="60" y="200" font-size="9" font-weight="700" fill="var(--onb)" text-anchor="middle">Continue</text>
+                      </svg>
+                      Bag
+                    </div>
+                    <div class="ph">
+                      <svg viewBox="0 0 120 220" role="img" aria-hidden="true">
+                        <rect x="3" y="3" width="114" height="214" rx="16" fill="var(--surface)" stroke="var(--line)" stroke-width="2" />
+                        <rect x="42" y="9" width="36" height="5" rx="3" fill="var(--line)" />
+                        <text x="14" y="34" font-size="11" font-weight="700" fill="var(--ink)">Delivery</text>
+                        <rect x="14" y="46" width="92" height="20" rx="6" fill="none" stroke="var(--line)" stroke-width="1.5" />
+                        <rect x="20" y="54" width="40" height="5" rx="2" fill="var(--line)" />
+                        <rect x="14" y="74" width="92" height="20" rx="6" fill="none" stroke="var(--line)" stroke-width="1.5" />
+                        <rect x="20" y="82" width="40" height="5" rx="2" fill="var(--line)" />
+                        <rect x="14" y="102" width="92" height="20" rx="6" fill="none" stroke="var(--line)" stroke-width="1.5" />
+                        <rect x="20" y="110" width="40" height="5" rx="2" fill="var(--line)" />
+                        <rect x="14" y="140" width="40" height="14" rx="7" fill="var(--soft)" />
+                        <text x="22" y="150" font-size="8" fill="var(--blue)">Standard</text>
+                        <rect x="14" y="186" width="92" height="20" rx="6" fill="var(--blue)" />
+                        <text x="60" y="200" font-size="9" font-weight="700" fill="var(--onb)" text-anchor="middle">Continue</text>
+                      </svg>
+                      Delivery
+                    </div>
+                    <div class="ph">
+                      <svg viewBox="0 0 120 220" role="img" aria-hidden="true">
+                        <rect x="3" y="3" width="114" height="214" rx="16" fill="var(--surface)" stroke="var(--line)" stroke-width="2" />
+                        <rect x="42" y="9" width="36" height="5" rx="3" fill="var(--line)" />
+                        <text x="14" y="34" font-size="11" font-weight="700" fill="var(--ink)">Pay</text>
+                        <rect x="14" y="46" width="92" height="22" rx="6" fill="var(--ink)" />
+                        <text x="60" y="61" font-size="9" fill="var(--bg)" text-anchor="middle">Apple Pay</text>
+                        <rect x="14" y="76" width="92" height="22" rx="6" fill="none" stroke="var(--line)" stroke-width="1.5" />
+                        <text x="60" y="91" font-size="9" fill="var(--ink)" text-anchor="middle">Card</text>
+                        <circle cx="60" cy="140" r="14" fill="var(--ok)" />
+                        <path d="M53 140l5 5 10-10" stroke="#fff" stroke-width="3" fill="none" />
+                        <rect x="14" y="186" width="92" height="20" rx="6" fill="var(--blue)" />
+                        <text x="60" y="200" font-size="9" font-weight="700" fill="var(--onb)" text-anchor="middle">Continue</text>
+                      </svg>
+                      Payment
+                    </div>
+                  </div>
+                  <div class="tok">
+                    <span><i style="background: var(--blue)"></i>Primary</span>
+                    <span><i style="background: var(--coral)"></i>Accent</span>
+                    <span><i style="background: var(--ok)"></i>Success</span>
+                    <span><i style="background: var(--ink)"></i>Text</span>
+                    <span><b>Type:</b> Bricolage Grotesque + DM Sans, 8 px spacing grid</span>
+                  </div>
+                </div>
+
+                <div class="panel dp" hidden>
+                  <div class="two">
+                    <div>
+                      <b>Before</b>
+                      <ul>
+                        <li>5 steps, account required</li>
+                        <li>Shipping cost at the end</li>
+                      </ul>
+                    </div>
+                    <div>
+                      <b>After</b>
+                      <ul>
+                        <li>3 steps, guest checkout</li>
+                        <li>Shipping cost visible in the bag</li>
+                      </ul>
+                    </div>
+                    <div>
+                      <b>Tested and changed</b>
+                      <ul>
+                        <li>Users missed the promo field, so it moved up</li>
+                        <li>Button label changed to “Continue to payment”</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <p class="note">
+                This is a sample case study I wrote for layout. Replace the screens with your real Figma frames and your
+                real findings.
+              </p>
+            </div>
+          </div>
+
+          <!-- RIGHT 6 COLUMNS: Project management -->
+          <div class="col-lg-7">
+            <div id="pm" class="wrap">
+              <h2 class="h">Project management, in practice</h2>
+              <p class="lead">
+                Not just tool names. Here is a sample project file the way I would set it up and run it. Click through the tabs.
+              </p>
+
+              <div class="chips">
+                <span class="chip"><b>MS Project</b> schedules</span>
+                <span class="chip"><b>Trello</b> boards</span>
+                <span class="chip"><b>Jira</b> sprints</span>
+                <span class="chip"><b>Excel</b> budgets</span>
+                <span class="chip"><b>Teams</b> stand-ups</span>
+                <span class="chip"><b>Agile, Scrum, Kanban, Waterfall</b></span>
+              </div>
+
+              <div class="tabs" id="pmtabs" role="tablist" aria-label="Project documents">
+                <button type="button" role="tab" aria-selected="true">Gantt</button>
+                <button type="button" role="tab" aria-selected="false">WBS</button>
+                <button type="button" role="tab" aria-selected="false">RACI</button>
+                <button type="button" role="tab" aria-selected="false">Risk register</button>
+                <button type="button" role="tab" aria-selected="false">Status report</button>
+              </div>
+
+              <div class="file" id="pmfile">
+                <div class="ft">
+                  <span><b>Sample project:</b> Retail website launch, 8 weeks</span>
+                  <span>Documents I also prepare: charter, scope statement, change log</span>
+                </div>
+                <div id="pmview"></div>
+              </div>
+
+              <p class="note">
+                This is a sample setup, not a client project. Replace it with your real plans, or screenshots from MS Project or Trello, when you have them.
+              </p>
+            </div>
+          </div>
         </div>
-        <div class="file">
-            <div class="panel dp">
-                <div class="two">
-                    <div>
-                        <b>Persona: Sara, 27</b>
-                        <p>
-                            Shops on her phone during her commute. Wants to pay in under a minute and hates retyping
-                            details.
-                        </p>
-                    </div>
-                    <div>
-                        <b>Problems found</b>
-                        <ul>
-                            <li>Checkout has 5 steps</li>
-                            <li>Forced account creation</li>
-                            <li>Shipping cost shown only at the end</li>
-                        </ul>
-                    </div>
-                    <div>
-                        <b>Goal</b>
-                        <p>Fewer steps, no surprises, one-thumb use on a small screen.</p>
-                    </div>
-                </div>
-            </div>
-            <div class="panel dp" hidden>
-                <div class="phones">
-                    <div class="ph">
-                        <svg viewBox="0 0 120 220" role="img" aria-hidden="true">
-                            <rect
-                                x="3"
-                                y="3"
-                                width="114"
-                                height="214"
-                                rx="16"
-                                fill="var(--surface)"
-                                stroke="var(--line)"
-                                stroke-width="2"
-                            />
-                            <rect x="42" y="9" width="36" height="5" rx="3" fill="var(--line)" />
-                            <rect x="14" y="26" width="92" height="10" rx="3" fill="var(--line)" />
-                            <rect x="14" y="48" width="26" height="26" rx="4" fill="var(--line)" />
-                            <rect x="46" y="52" width="60" height="6" rx="3" fill="var(--line)" />
-                            <rect x="46" y="64" width="38" height="6" rx="3" fill="var(--line)" />
-                            <rect x="14" y="84" width="26" height="26" rx="4" fill="var(--line)" />
-                            <rect x="46" y="88" width="60" height="6" rx="3" fill="var(--line)" />
-                            <rect x="46" y="100" width="38" height="6" rx="3" fill="var(--line)" />
-                            <rect
-                                x="14"
-                                y="186"
-                                width="92"
-                                height="20"
-                                rx="5"
-                                fill="none"
-                                stroke="var(--muted)"
-                                stroke-dasharray="4 3"
-                            /></svg
-                        >Bag
-                    </div>
-                    <div class="ph">
-                        <svg viewBox="0 0 120 220" role="img" aria-hidden="true">
-                            <rect
-                                x="3"
-                                y="3"
-                                width="114"
-                                height="214"
-                                rx="16"
-                                fill="var(--surface)"
-                                stroke="var(--line)"
-                                stroke-width="2"
-                            />
-                            <rect x="42" y="9" width="36" height="5" rx="3" fill="var(--line)" />
-                            <rect x="14" y="26" width="92" height="10" rx="3" fill="var(--line)" />
-                            <rect x="14" y="48" width="26" height="26" rx="4" fill="var(--line)" />
-                            <rect x="46" y="52" width="60" height="6" rx="3" fill="var(--line)" />
-                            <rect x="46" y="64" width="38" height="6" rx="3" fill="var(--line)" />
-                            <rect x="14" y="84" width="26" height="26" rx="4" fill="var(--line)" />
-                            <rect x="46" y="88" width="60" height="6" rx="3" fill="var(--line)" />
-                            <rect x="46" y="100" width="38" height="6" rx="3" fill="var(--line)" />
-                            <rect x="14" y="120" width="26" height="26" rx="4" fill="var(--line)" />
-                            <rect x="46" y="124" width="60" height="6" rx="3" fill="var(--line)" />
-                            <rect x="46" y="136" width="38" height="6" rx="3" fill="var(--line)" />
-                            <rect
-                                x="14"
-                                y="186"
-                                width="92"
-                                height="20"
-                                rx="5"
-                                fill="none"
-                                stroke="var(--muted)"
-                                stroke-dasharray="4 3"
-                            /></svg
-                        >Delivery
-                    </div>
-                    <div class="ph">
-                        <svg viewBox="0 0 120 220" role="img" aria-hidden="true">
-                            <rect
-                                x="3"
-                                y="3"
-                                width="114"
-                                height="214"
-                                rx="16"
-                                fill="var(--surface)"
-                                stroke="var(--line)"
-                                stroke-width="2"
-                            />
-                            <rect x="42" y="9" width="36" height="5" rx="3" fill="var(--line)" />
-                            <rect x="14" y="26" width="92" height="10" rx="3" fill="var(--line)" />
-                            <rect x="14" y="48" width="26" height="26" rx="4" fill="var(--line)" />
-                            <rect x="46" y="52" width="60" height="6" rx="3" fill="var(--line)" />
-                            <rect x="46" y="64" width="38" height="6" rx="3" fill="var(--line)" />
-                            <rect x="14" y="84" width="26" height="26" rx="4" fill="var(--line)" />
-                            <rect x="46" y="88" width="60" height="6" rx="3" fill="var(--line)" />
-                            <rect x="46" y="100" width="38" height="6" rx="3" fill="var(--line)" />
-                            <rect
-                                x="14"
-                                y="186"
-                                width="92"
-                                height="20"
-                                rx="5"
-                                fill="none"
-                                stroke="var(--muted)"
-                                stroke-dasharray="4 3"
-                            /></svg
-                        >Payment
-                    </div>
-                </div>
-                <p class="note">Low-fidelity layouts to agree on structure before any colour or branding.</p>
-            </div>
-            <div class="panel dp" hidden>
-                <div class="phones">
-                    <div class="ph">
-                        <svg viewBox="0 0 120 220" role="img" aria-hidden="true">
-                            <rect
-                                x="3"
-                                y="3"
-                                width="114"
-                                height="214"
-                                rx="16"
-                                fill="var(--surface)"
-                                stroke="var(--line)"
-                                stroke-width="2"
-                            />
-                            <rect x="42" y="9" width="36" height="5" rx="3" fill="var(--line)" />
-                            <text x="14" y="34" font-size="11" font-weight="700" fill="var(--ink)">Your bag</text>
-                            <rect x="14" y="48" width="30" height="30" rx="6" fill="var(--soft)" />
-                            <rect x="50" y="54" width="50" height="6" rx="3" fill="var(--ink)" />
-                            <rect x="50" y="66" width="30" height="5" rx="3" fill="var(--line)" />
-                            <rect x="14" y="88" width="30" height="30" rx="6" fill="var(--soft)" />
-                            <rect x="50" y="94" width="50" height="6" rx="3" fill="var(--ink)" />
-                            <rect x="50" y="106" width="30" height="5" rx="3" fill="var(--line)" />
-                            <text x="14" y="150" font-size="9" fill="var(--muted)">Total</text>
-                            <text x="86" y="150" font-size="10" font-weight="700" fill="var(--ink)">€ 89</text>
-                            <rect x="14" y="186" width="92" height="20" rx="6" fill="var(--blue)" />
-                            <text x="60" y="200" font-size="9" font-weight="700" fill="var(--onb)" text-anchor="middle">
-                                Continue
-                            </text></svg
-                        >Bag
-                    </div>
-                    <div class="ph">
-                        <svg viewBox="0 0 120 220" role="img" aria-hidden="true">
-                            <rect
-                                x="3"
-                                y="3"
-                                width="114"
-                                height="214"
-                                rx="16"
-                                fill="var(--surface)"
-                                stroke="var(--line)"
-                                stroke-width="2"
-                            />
-                            <rect x="42" y="9" width="36" height="5" rx="3" fill="var(--line)" />
-                            <text x="14" y="34" font-size="11" font-weight="700" fill="var(--ink)">Delivery</text>
-                            <rect
-                                x="14"
-                                y="46"
-                                width="92"
-                                height="20"
-                                rx="6"
-                                fill="none"
-                                stroke="var(--line)"
-                                stroke-width="1.5"
-                            />
-                            <rect x="20" y="54" width="40" height="5" rx="2" fill="var(--line)" />
-                            <rect
-                                x="14"
-                                y="74"
-                                width="92"
-                                height="20"
-                                rx="6"
-                                fill="none"
-                                stroke="var(--line)"
-                                stroke-width="1.5"
-                            />
-                            <rect x="20" y="82" width="40" height="5" rx="2" fill="var(--line)" />
-                            <rect
-                                x="14"
-                                y="102"
-                                width="92"
-                                height="20"
-                                rx="6"
-                                fill="none"
-                                stroke="var(--line)"
-                                stroke-width="1.5"
-                            />
-                            <rect x="20" y="110" width="40" height="5" rx="2" fill="var(--line)" />
-                            <rect x="14" y="140" width="40" height="14" rx="7" fill="var(--soft)" />
-                            <text x="22" y="150" font-size="8" fill="var(--blue)">Standard</text>
-                            <rect x="14" y="186" width="92" height="20" rx="6" fill="var(--blue)" />
-                            <text x="60" y="200" font-size="9" font-weight="700" fill="var(--onb)" text-anchor="middle">
-                                Continue
-                            </text></svg
-                        >Delivery
-                    </div>
-                    <div class="ph">
-                        <svg viewBox="0 0 120 220" role="img" aria-hidden="true">
-                            <rect
-                                x="3"
-                                y="3"
-                                width="114"
-                                height="214"
-                                rx="16"
-                                fill="var(--surface)"
-                                stroke="var(--line)"
-                                stroke-width="2"
-                            />
-                            <rect x="42" y="9" width="36" height="5" rx="3" fill="var(--line)" />
-                            <text x="14" y="34" font-size="11" font-weight="700" fill="var(--ink)">Pay</text>
-                            <rect x="14" y="46" width="92" height="22" rx="6" fill="var(--ink)" />
-                            <text x="60" y="61" font-size="9" fill="var(--bg)" text-anchor="middle">Apple Pay</text>
-                            <rect
-                                x="14"
-                                y="76"
-                                width="92"
-                                height="22"
-                                rx="6"
-                                fill="none"
-                                stroke="var(--line)"
-                                stroke-width="1.5"
-                            />
-                            <text x="60" y="91" font-size="9" fill="var(--ink)" text-anchor="middle">Card</text>
-                            <circle cx="60" cy="140" r="14" fill="var(--ok)" />
-                            <path d="M53 140l5 5 10-10" stroke="#fff" stroke-width="3" fill="none" />
-                            <rect x="14" y="186" width="92" height="20" rx="6" fill="var(--blue)" />
-                            <text x="60" y="200" font-size="9" font-weight="700" fill="var(--onb)" text-anchor="middle">
-                                Continue
-                            </text></svg
-                        >Payment
-                    </div>
-                </div>
-                <div class="tok">
-                    <span><i style="background: var(--blue)"></i>Primary</span
-                    ><span><i style="background: var(--coral)"></i>Accent</span
-                    ><span><i style="background: var(--ok)"></i>Success</span
-                    ><span><i style="background: var(--ink)"></i>Text</span
-                    ><span><b>Type:</b> Bricolage Grotesque + DM Sans, 8 px spacing grid</span>
-                </div>
-            </div>
-            <div class="panel dp" hidden>
-                <div class="two">
-                    <div>
-                        <b>Before</b>
-                        <ul>
-                            <li>5 steps, account required</li>
-                            <li>Shipping cost at the end</li>
-                        </ul>
-                    </div>
-                    <div>
-                        <b>After</b>
-                        <ul>
-                            <li>3 steps, guest checkout</li>
-                            <li>Shipping cost visible in the bag</li>
-                        </ul>
-                    </div>
-                    <div>
-                        <b>Tested and changed</b>
-                        <ul>
-                            <li>Users missed the promo field, so it moved up</li>
-                            <li>Button label changed to “Continue to payment”</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <p class="note">
-            This is a sample case study I wrote for layout. Replace the screens with your real Figma frames and your
-            real findings.
-        </p>
-    </div>
-    </section>
+      </div>
+   </section>
 
        <!-- Portfolio SECTION START -->
       <section class="Portfolio-section" id="websites">
@@ -391,8 +318,8 @@
           <!-- TOP -->
           <div class="d-flex justify-content-between align-items-center flex-wrap Portfolio-top mb-3">
             <div class="portfolio-content gap-3">
-              <h2 class="Portfolio-title mb-0">Portfolio</h2>
-              <span class="Portfolio-order">↗ all recent work</span>
+              <h2 class="Portfolio-title mb-0">Professional Work</h2>
+                      <p class="work-sub">Web & e-commerce projects I've contributed to, connecting technology, business, and user experience.</p>
             </div>
 
             <!-- FILTERS -->
@@ -764,136 +691,139 @@
         </div>
       </section>
 
-   <!-- PM -->
-    <section id="pm">
-      <div class="wrap">
-        <h2 class="h">Project management, in practice</h2>
-        <p class="lead">
-          Not just tool names. Here is a sample project file the way I would set it up and run it. Click through the tabs.
-        </p>
 
-        <div class="chips">
-          <span class="chip"><b>MS Project</b> schedules</span>
-          <span class="chip"><b>Trello</b> boards</span>
-          <span class="chip"><b>Jira</b> sprints</span>
-          <span class="chip"><b>Excel</b> budgets</span>
-          <span class="chip"><b>Teams</b> stand-ups</span>
-          <span class="chip"><b>Agile, Scrum, Kanban, Waterfall</b></span>
-        </div>
 
-        <div class="tabs" id="pmtabs" role="tablist" aria-label="Project documents">
-          <button type="button" role="tab" aria-selected="true">Gantt</button>
-          <button type="button" role="tab" aria-selected="false">WBS</button>
-          <button type="button" role="tab" aria-selected="false">RACI</button>
-          <button type="button" role="tab" aria-selected="false">Risk register</button>
-          <button type="button" role="tab" aria-selected="false">Status report</button>
-        </div>
 
-        <div class="file" id="pmfile">
-          <div class="ft">
-            <span><b>Sample project:</b> Retail website launch, 8 weeks</span>
-            <span>Documents I also prepare: charter, scope statement, change log</span>
-          </div>
-          <div id="pmview"></div>
-        </div>
-
-        <p class="note">
-          This is a sample setup, not a client project. Replace it with your real plans, or screenshots from MS Project or Trello, when you have them.
-        </p>
+<section class="selected-work" aria-labelledby="selected-work-heading" id="selected-work">
+  <div class="container">
+    <div class="row align-items-end g-3 mb-3">
+      <div class="col-md-8">
+        <h2 id="selected-work-heading" class="work-heading">Selected Product Work</h2>
+        <p class="work-sub">Product case studies, teardowns, and PRDs — each written end to end.</p>
       </div>
-    </section>
-  <!-- PM -->
+      <div class="col-md-4 text-md-end">
+       
+      </div>
+    </div>
 
-
-    <!-- Skills -->
-    <section id="skills">
-        <div class="wrap">
-            <h2 class="h">Skills</h2>
-            <p class="lead">Bars are my best guess. Edit them to your real level, because interviewers will ask.</p>
-            <div class="grid">
-                <div class="box">
-                    <h3>Frontend</h3>
-                    <div class="bar">
-                        <div>HTML, CSS, Bootstrap<span>Strong</span></div>
-                        <i><b style="width: 90%"></b></i>
-                    </div>
-                    <div class="bar">
-                        <div>JavaScript<span>Good</span></div>
-                        <i><b style="width: 75%"></b></i>
-                    </div>
-                    <div class="bar">
-                        <div>React.js and Angular<span>Good</span></div>
-                        <i><b style="width: 75%"></b></i>
-                    </div>
-                    <div class="bar">
-                        <div>Usability evaluation<span>Strong</span></div>
-                        <i><b style="width: 90%"></b></i>
-                    </div>
-                </div>
-                <div class="box">
-                    <h3>Product & design</h3>
-                    <div class="bar">
-                        <div>Figma<span>Good</span></div>
-                        <i><b style="width: 65%"></b></i>
-                    </div>
-                    <div class="bar">
-                        <div>Wireframing<span>Strong</span></div>
-                        <i><b style="width: 85%"></b></i>
-                    </div>
-                    <div class="bar">
-                        <div>User research<span>Good</span></div>
-                        <i><b style="width: 65%"></b></i>
-                    </div>
-                      <div class="bar">
-                        <div>Requirements gathering<span>Strong</span></div>
-                        <i><b style="width: 95%"></b></i>
-                    </div>
-                    <div class="bar">
-                        <div>Design systems<span>Strong</span></div>
-                        <i><b style="width: 80%"></b></i>
-                    </div>
-                </div>
-                <div class="box">
-                    <h3>Project management</h3>
-                    <div class="bar">
-                        <div>Agile / Scrum<span>Good</span></div>
-                        <i><b style="width: 75%"></b></i>
-                    </div>
-                    <div class="bar">
-                        <div>MS Project<span>Strong</span></div>
-                        <i><b style="width: 90%"></b></i>
-                    </div>
-                    <div class="bar">
-                        <div>Jira & Trello<span>Good</span></div>
-                        <i><b style="width: 80%"></b></i>
-                    </div>
-                    <div class="bar">
-                        <div>Stakeholder comms<span>Good</span></div>
-                        <i><b style="width: 75%"></b></i>
-                    </div>
-                    <div class="bar">
-                        <div>Risk planning<span>Good</span></div>
-                        <i><b style="width: 70%"></b></i>
-                    </div>
-                </div>
+    <div class="row g-4">
+      <!-- Card 1 -->
+      <div class="col-12 col-md-6 col-lg-4">
+        <article class="study-card">
+          <div class="study-watermark study-watermark--swiggy" aria-hidden="true">WX</div>
+          <div class="study-top">
+            <span class="study-logo" style="color: #fc8019;">WX</span>
+            <div>
+              <div class="study-brand">Webx Ecommerce</div>
+              <div class="study-kicker">Product Case Study</div>
             </div>
-        </div>
-    </section>
+          </div>
+          <h3 class="study-title">Webx Ecommerce — Website Builder</h3>
+          <p class="study-desc">
+            Webx Ecommerce is a SaaS online store builder, designed to help merchants launch and manage e-commerce storefronts with local and international integrations.
+          </p>
+          <div class="study-tags">
+            <span class="study-tag">Product Strategy</span>
+            <span class="study-tag">Quick Commerce</span>
+            <span class="study-tag">Product improvement</span>
+            <span class="study-tag">User Research</span>
+          </div>
+          <a href="casestudy.html" class="study-link">
+            Read Product Case Study <span aria-hidden="true">&rarr;</span>
+          </a>
+        </article>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="col-12 col-md-6 col-lg-4">
+        <article class="study-card">
+          <div class="study-watermark study-watermark--mmt" aria-hidden="true">MMT</div>
+          <div class="study-top">
+            <span class="study-logo" style="color: #0a5cff;">MMT</span>
+            <div>
+              <div class="study-brand">MakeMyTrip</div>
+              <div class="study-kicker">Product Case Study</div>
+            </div>
+          </div>
+          <h3 class="study-title">MakeMyTrip — AI Trip Planning Assistant</h3>
+          <p class="study-desc">
+            Designing a GenAI-powered collaborative travel planning experience that helps groups plan, budget, and book trips seamlessly.
+          </p>
+          <div class="study-tags">
+            <span class="study-tag">GenAI</span>
+            <span class="study-tag">Travel</span>
+            <span class="study-tag">Growth</span>
+            <span class="study-tag">Collaboration</span>
+          </div>
+          <a href="casestudy2.html" class="study-link">
+            Read Product Case Study <span aria-hidden="true">&rarr;</span>
+          </a>
+        </article>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="col-12 col-md-6 col-lg-4">
+        <article class="study-card">
+          <div class="study-watermark study-watermark--cult" aria-hidden="true">SR</div>
+          <div class="study-top">
+            <span class="study-logo" style="color: #12805c;">SR</span>
+            <div>
+              <div class="study-brand">ScholarTrack</div>
+              <div class="study-kicker">Product Case Study</div>
+            </div>
+          </div>
+          <h3 class="study-title">ScholarTrack — Student Scholarship Tracker</h3>
+          <p class="study-desc">
+           A proposed digital solution to simplify scholarship applications and document tracking for international students.
+          </p>
+          <div class="study-tags">
+            <span class="study-tag">Product Discovery</span>
+            <span class="study-tag">User Research</span>
+            <span class="study-tag">Product Strategy</span>
+          </div>
+          <a href="casestudy3.html" class="study-link">
+            Read Product Case Study <span aria-hidden="true">&rarr;</span>
+          </a>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
 
     <!-- Contact -->
     <section id="contact">
-        <div class="wrap">
-            <div class="cta">
-                <h2 class="h">Let’s work together</h2>
-                <p class="lead">
-                    Open to Frontend Product Engineer and frontend developer roles across Europe. 
-                    Remote and relocation both fine.
-                </p>
-                <a class="big" href="mailto:uir791@gmail.com">uir791@gmail.com</a>
-            </div>
+    <div class="container">
+      <div class="row">
+                <div class="wrap">
+                <div class="cta">
+                    <h2 class="h">Let’s work together</h2>
+                    <p class="lead">
+                       Open to discussing products, AI workflows, and growth problems.
+                    </p>
+                    <a class="big" href="mailto:uir791@gmail.com">uir791@gmail.com</a>
+                      <div class="small mt-3">
+          <p class="special">   <a
+            href="https://www.linkedin.com/in/omemairfan/"
+            target="_blank">View LinkedIn</a> · Italy, Europe</p>
         </div>
+                </div>
+            </div>
+      </div>
+    </div>
     </section>
-   <footer><div class="wrap">© 2026 Omema Irfan</div></footer>
+    
+      <footer class="site-footer">
+      <div class="container d-flex flex-wrap justify-content-between gap-3">
+        <div>
+          <div class="fw-bold text-dark">Omema Irfan</div>
+        </div>
+        <div class="d-flex flex-wrap gap-3 small">
+          <a href="index.html" class="text-decoration-none text-secondary">Home</a>
+          <a href="mailto:uir791@gmail.com" class="text-decoration-none text-secondary">uir791@gmail.com</a>
+        </div>
+      </div>
+    </footer>
 
 
     <!-- GLIGHTBOX -->
