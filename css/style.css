@@ -927,6 +927,8 @@ p.work-sub{
   .split-showcase .col-lg-6 + .col-lg-6 {
     margin-top: 32px;
   }
+   .hero{padding: 0px 0;}
+   .hero-box { padding: 20px 0px;}
 }
 
 @media (max-width: 767.98px) {
@@ -960,7 +962,8 @@ p.work-sub{
     padding: 16px;
     border-radius: 16px;
   }
-
+ .hero{padding: 0px 0;}
+   .hero-box { padding: 20px 0px;}
   #design .phones {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
@@ -1247,7 +1250,7 @@ p.work-sub{
     padding: 0 16px;
   }
 .hero h1 {
-    font-size: 36px !important;    
+    font-size: 31px !important;    
 }
 .hero p {
     font-size: 15px;
