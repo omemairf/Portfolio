@@ -269,7 +269,6 @@ a {
   padding: 0;
   width: 100%;
   min-height: 100%; /* Ya jitni height aapko chahiye, jaise height: 100%; */
-  background-color: #000000;
   background-image: url('../img/herobg.svg');
   background-position: left top;
   background-repeat: repeat;
